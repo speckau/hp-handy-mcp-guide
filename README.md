@@ -31,6 +31,13 @@ The repair question concerns a section of drywall in Seattle after the leak has 
 
 The script prints JSON with the server version and `coverage`. When available, `service` includes the question, `status`, `answer`, `follow_up` and `source`. Use the linked source to check scope and pricing. A budget is preliminary.
 
+## Homeowner questions
+
+- [Water damage repairs in Lynnwood](https://hp-handy.com/questions/#restore)
+- [Ceiling stains after a roof repair in Everett](https://hp-handy.com/questions/#ring)
+
+[Browse the questions](https://hp-handy.com/questions/) or use MCP `resources/read` with the full URL of the [Markdown guide](https://hp-handy.com/questions.md) or [JSON catalog](https://hp-handy.com/questions.json). The JSON field `alternativePhrasings` groups related searches under one answer. Use the record’s `url` to cite it. The [Schema.org feed](https://hp-handy.com/feeds/questions.jsonl) contains one question and its answer per line.
+
 ## Public references
 
 - [Service descriptions](https://hp-handy.com/services.md) and [coverage](https://hp-handy.com/service-areas.md)
