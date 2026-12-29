@@ -1,20 +1,45 @@
-# High Point Services MCP client example
+# High Point Services CLI and MCP guide
 
-This read-only Node.js example checks public service information from [High Point Services](https://hp-handy.com/) in Washington state. It sends MCP requests over Streamable HTTP.
+Use the [High Point Services](https://hp-handy.com/) public API to check the business record or find a repair answer for a homeowner in Washington state. The command-line client and the separate MCP example use Node.js 22 or later. Both are read-only and need no account, API key or package installation.
+
+## Install the CLI
+
+Download [hp-services.mjs](./hp-services.mjs) into your working directory. If you already cloned this repository, skip the download.
+
+```sh
+curl -fsS https://hp-handy.com/docs/hp-services.mjs -o hp-services.mjs
+```
+
+Review the file before you run it. To check the commands, read the [company record](https://hp-handy.com/company.json) or search for a repair, run the following commands separately.
+
+```sh
+node hp-services.mjs --help
+node hp-services.mjs company
+node hp-services.mjs questions "water damage"
+node hp-services.mjs questions "ceiling ring Everett"
+```
+
+The `questions` command downloads the [public catalog](https://hp-handy.com/questions.json) and searches it locally. Use short English keywords. Each word must appear in the question, service name or alternate wording. Exact matches appear first. Leave addresses and personal details out of your shell history.
+
+The JSON output includes the catalog date, total matches and up to five answers with source links. An empty `results` array means the keywords didn’t match. Check the [service list](https://hp-handy.com/services.md) before drawing a conclusion about availability.
+
+## Check the CLI
+
+The help command works offline. With internet access, `company` should return High Point Services. The water damage query should include [the repair scope in Lynnwood](https://hp-handy.com/questions/#restore). The ceiling query should find [the Everett question](https://hp-handy.com/questions/#ring). Running `node hp-services.mjs questions` without keywords prints usage and exits with code 2. A failed request or invalid record exits with code 1.
 
 ## Drywall repair after a leak in Lynnwood, WA
 
 For [repairs after water damage](https://hp-handy.com/services/drywall-painting/water-damage-restoration/), the leak needs to be fixed and the area dry. The size of the damaged section and the amount of texture and paint to match affect the scope. Emergency water extraction falls outside this service.
 
-## Run the example
+## Run the MCP example
 
-Use Node.js 22 or later with an internet connection. The client has no package dependencies. Run this command in the folder containing [example.mjs](./example.mjs).
+Run this command in the folder containing [example.mjs](./example.mjs).
 
 ```sh
 node example.mjs
 ```
 
-The client connects only to `https://hp-handy.com/mcp`. It accepts no arguments and rejects redirects. It uses the JSON responses from this endpoint.
+The example uses Streamable HTTP at `https://hp-handy.com/mcp`. It accepts no arguments and rejects redirects.
 
 1. Send `initialize` with protocol version `2025-11-25`, then `notifications/initialized`.
 2. Read `tools/list` and check the read-only annotation before calling a tool.
